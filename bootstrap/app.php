@@ -14,9 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'is_admin' => \App\Http\Middleware\IsAdmin::class,
         ]);
-        // Exempt Duitku callback from CSRF — it's called by Duitku's servers
+        // Exempt Midtrans notification from CSRF — called by Midtrans servers (not users)
         $middleware->validateCsrfTokens(except: [
-            'checkout/duitku/callback',
+            'checkout/midtrans/notification',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

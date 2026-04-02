@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Programmer Mager') }} - Web Ilmiah & Jasa</title>
     
     <!-- Alpine JS -->
@@ -90,10 +91,10 @@
     <div class="fixed inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#111] via-[#050505] to-[#050505] z-[-3]"></div>
 
     <!-- Navbar -->
-    <nav x-data="{ open: false }" class="bg-[#050505]/70 backdrop-blur-xl border-b border-white/5 sticky top-0 z-50">
+    <nav x-data="{ open: false }" class="bg-[#050505]/70 backdrop-blur-xl border-b border-white/5 sticky top-0 z-50 overflow-visible">
         <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-[4.5rem]">
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 overflow-visible">
+            <div class="flex justify-between h-[4.5rem] overflow-visible">
                 <div class="flex">
                     <!-- Logo -->
                     <div class="shrink-0 flex items-center">
@@ -125,7 +126,7 @@
                         </a>
 
                         <!-- Settings Dropdown -->
-                        <div x-data="{ dropdownOpen: false }" class="relative ml-2">
+                        <div x-data="{ dropdownOpen: false }" class="relative ml-2" style="overflow: visible;">
                             <button @click="dropdownOpen = !dropdownOpen" class="flex items-center gap-2.5 text-[13px] font-medium text-slate-300 hover:text-white focus:outline-none transition ease-in-out bg-white/5 px-3 py-1.5 rounded-full border border-white/10 hover:border-white/20">
                                 <div class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500/30 to-blue-500/30 border border-white/10 flex items-center justify-center text-white font-bold text-[10px] overflow-hidden">
                                   {{ substr(Auth::user()->name, 0, 1) }}
@@ -134,7 +135,7 @@
                                 <i class="ph-bold ph-caret-down text-[10px] text-slate-500"></i>
                             </button>
 
-                            <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100" class="absolute right-0 w-56 mt-3 origin-top-right bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl z-50 py-2 glow-border" style="display: none;">
+                            <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 translate-y-1" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-1" class="absolute right-0 top-full mt-2 w-56 origin-top-right bg-[#0a0a0a] border border-white/10 rounded-2xl shadow-2xl z-[200] py-2" style="display: none;">
                                 @if(Auth::user()->isAdmin())
                                     <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2.5 text-[13px] text-slate-300 hover:bg-white/5 hover:text-white transition-colors group">
                                         <i class="ph-duotone ph-shield-star mr-3 text-lg text-slate-500 group-hover:text-purple-400"></i> Admin Panel

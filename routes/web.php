@@ -19,9 +19,13 @@ Route::get('/about', [HomeController::class , 'about'])->name('about');
 Route::get('/shop', [ProductController::class , 'index'])->name('shop.index');
 Route::get('/shop/{product:slug}', [ProductController::class , 'show'])->name('shop.show');
 
-// Payment Gateway Callback (must be public — called by Duitku servers)
-Route::post('/checkout/duitku/callback', [CheckoutController::class , 'duitkuCallback'])->name('checkout.duitku-callback');
-Route::get('/checkout/duitku/callback', fn() => response('OK', 200)); // Untuk verifikasi URL oleh Duitku
+// Midtrans Payment Notification (server-to-server, must be public)
+Route::post('/checkout/midtrans/notification', [CheckoutController::class , 'midtransNotification'])->name('checkout.midtrans-notification');
+
+// Midtrans Redirect URLs (customer redirected here after payment)
+Route::get('/checkout/midtrans/finish', [CheckoutController::class , 'midtransFinish'])->name('checkout.midtrans.finish');
+Route::get('/checkout/midtrans/pending', [CheckoutController::class , 'midtransPending'])->name('checkout.midtrans.pending');
+Route::get('/checkout/midtrans/error', [CheckoutController::class , 'midtransError'])->name('checkout.midtrans.error');
 
 // Jasa / Services
 Route::get('/services', [ServicesPageController::class , 'index'])->name('services.index');

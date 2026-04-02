@@ -38,10 +38,11 @@ class OrderService
 
             // Create pending payment record
             Payment::create([
-                'order_id' => $order->id,
-                'payment_method' => 'manual_transfer',
-                'amount' => $subtotal,
-                'status' => 'pending',
+                'order_id'        => $order->id,
+                'payment_method'  => 'midtrans_snap',
+                'payment_gateway' => 'midtrans',
+                'amount'          => $subtotal,
+                'status'          => 'pending',
             ]);
 
             // Clear cart

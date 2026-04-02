@@ -7,10 +7,11 @@ use Illuminate\Database\Eloquent\Model;
 class Payment extends Model
 {
     protected $fillable = [
-        'order_id', 'payment_method', 'bank_name', 'account_name',
+        'order_id', 'payment_method', 'payment_gateway', 'bank_name', 'account_name',
         'account_number', 'amount', 'proof_file', 'status',
         'rejected_reason', 'paid_at', 'confirmed_at', 'confirmed_by',
-        'duitku_reference', 'duitku_payment_url',
+        'midtrans_snap_token', 'midtrans_redirect_url',
+        'midtrans_transaction_id', 'midtrans_payment_type',
     ];
 
     protected $casts = [

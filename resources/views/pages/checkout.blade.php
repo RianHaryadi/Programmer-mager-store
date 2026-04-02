@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- Full Dark Mode Checkout with Duitku Integration -->
+<!-- Full Dark Mode Checkout with Midtrans Snap Integration -->
 <div class="bg-[#050505] min-h-screen relative overflow-hidden font-inter text-slate-300 pt-10 pb-20">
     <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-[0.2] mix-blend-color-dodge pointer-events-none"></div>
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#111] via-[#050505] to-[#050505] -z-10"></div>
@@ -28,14 +28,14 @@
 
         <form action="{{ route('checkout.store') }}" method="POST" id="checkout-form">
             @csrf
-            <input type="hidden" name="payment_method" id="selected-payment-method" value="VA">
+            <input type="hidden" name="payment_method" id="selected-payment-method" value="midtrans_snap">
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
                 <!-- Left Column -->
                 <div class="lg:col-span-7 flex flex-col gap-8">
 
-                    <!-- Payment Method Selection -->
+                    <!-- Payment Info -->
                     <div class="bg-[#0a0a0a] p-8 md:p-10 rounded-[2rem] shadow-xl border border-white/5 relative overflow-hidden group glow-border transition-colors">
                         <div class="absolute top-0 right-0 w-48 h-48 bg-purple-500/10 rounded-bl-full translate-x-10 -translate-y-10 group-hover:scale-110 transition-all duration-500 pointer-events-none blur-[40px]"></div>
 
@@ -45,73 +45,73 @@
                             </div>
                             Metode Pembayaran
                         </h2>
-                        <p class="text-slate-500 text-xs mb-8 ml-16 relative z-10">Didukung oleh <strong class="text-purple-400">Duitku</strong> Payment Gateway — aman & terenkripsi.</p>
+                        <p class="text-slate-500 text-xs mb-8 ml-16 relative z-10">Didukung oleh <strong class="text-blue-400">Midtrans</strong> Payment Gateway — aman & terenkripsi.</p>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative z-10" id="payment-methods">
 
-                            <!-- Virtual Account BCA -->
-                            <label class="payment-option cursor-pointer group/pm" data-method="BT">
-                                <input type="radio" name="_pm" value="BT" class="hidden" checked>
-                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-purple-500/50 hover:border-purple-500 transition-all shadow-inner hover:shadow-[0_0_20px_rgba(168,85,247,0.1)] selected-payment">
+                            <!-- Virtual Account -->
+                            <label class="payment-option cursor-pointer" data-color="purple">
+                                <input type="radio" name="_pm_display" value="va" class="hidden" checked>
+                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-purple-500/60 transition-all duration-200 shadow-inner hover:shadow-[0_0_20px_rgba(168,85,247,0.15)] is-selected">
                                     <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0">
                                         <i class="ph-duotone ph-bank text-purple-400 text-2xl"></i>
                                     </div>
-                                    <div>
+                                    <div class="flex-1">
                                         <p class="text-white font-bold text-sm font-space">Virtual Account</p>
-                                        <p class="text-slate-500 text-[11px] font-medium">BCA, Mandiri, BNI, BRI</p>
+                                        <p class="text-slate-500 text-[11px] font-medium">BCA, Mandiri, BNI, BRI, Permata</p>
                                     </div>
-                                    <div class="ml-auto w-5 h-5 rounded-full border-2 border-purple-500 flex items-center justify-center">
+                                    <div class="radio-dot w-5 h-5 rounded-full border-2 border-purple-500 flex items-center justify-center shrink-0">
                                         <div class="w-2.5 h-2.5 rounded-full bg-purple-500"></div>
                                     </div>
                                 </div>
                             </label>
 
                             <!-- QRIS -->
-                            <label class="payment-option cursor-pointer group/pm" data-method="QR">
-                                <input type="radio" name="_pm" value="QR" class="hidden">
-                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 hover:border-blue-500/50 transition-all shadow-inner hover:shadow-[0_0_20px_rgba(59,130,246,0.1)]">
+                            <label class="payment-option cursor-pointer" data-color="blue">
+                                <input type="radio" name="_pm_display" value="qris" class="hidden">
+                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 transition-all duration-200 shadow-inner hover:border-blue-500/30 hover:shadow-[0_0_20px_rgba(59,130,246,0.1)]">
                                     <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0">
                                         <i class="ph-duotone ph-qr-code text-blue-400 text-2xl"></i>
                                     </div>
-                                    <div>
+                                    <div class="flex-1">
                                         <p class="text-white font-bold text-sm font-space">QRIS</p>
                                         <p class="text-slate-500 text-[11px] font-medium">Scan QR — semua e-wallet</p>
                                     </div>
-                                    <div class="ml-auto w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center">
+                                    <div class="radio-dot w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center shrink-0">
                                         <div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
                                     </div>
                                 </div>
                             </label>
 
-                            <!-- OVO -->
-                            <label class="payment-option cursor-pointer group/pm" data-method="OV">
-                                <input type="radio" name="_pm" value="OV" class="hidden">
-                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 hover:border-violet-500/50 transition-all shadow-inner hover:shadow-[0_0_20px_rgba(139,92,246,0.1)]">
-                                    <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center shrink-0">
-                                        <i class="ph-duotone ph-device-mobile text-violet-400 text-2xl"></i>
+                            <!-- GoPay / ShopeePay -->
+                            <label class="payment-option cursor-pointer" data-color="emerald">
+                                <input type="radio" name="_pm_display" value="ewallet" class="hidden">
+                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 transition-all duration-200 shadow-inner hover:border-emerald-500/30 hover:shadow-[0_0_20px_rgba(16,185,129,0.1)]">
+                                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
+                                        <i class="ph-duotone ph-device-mobile text-emerald-400 text-2xl"></i>
                                     </div>
-                                    <div>
-                                        <p class="text-white font-bold text-sm font-space">OVO</p>
-                                        <p class="text-slate-500 text-[11px] font-medium">Bayar langsung via OVO</p>
+                                    <div class="flex-1">
+                                        <p class="text-white font-bold text-sm font-space">GoPay / ShopeePay</p>
+                                        <p class="text-slate-500 text-[11px] font-medium">E-Wallet populer</p>
                                     </div>
-                                    <div class="ml-auto w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center">
+                                    <div class="radio-dot w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center shrink-0">
                                         <div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
                                     </div>
                                 </div>
                             </label>
 
-                            <!-- ShopeePay -->
-                            <label class="payment-option cursor-pointer group/pm" data-method="SP">
-                                <input type="radio" name="_pm" value="SP" class="hidden">
-                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 hover:border-orange-500/50 transition-all shadow-inner hover:shadow-[0_0_20px_rgba(249,115,22,0.1)]">
+                            <!-- Kartu Kredit / Debit -->
+                            <label class="payment-option cursor-pointer" data-color="orange">
+                                <input type="radio" name="_pm_display" value="card" class="hidden">
+                                <div class="payment-card flex items-center gap-4 p-5 rounded-[1.25rem] bg-[#111] border-2 border-white/5 transition-all duration-200 shadow-inner hover:border-orange-500/30 hover:shadow-[0_0_20px_rgba(249,115,22,0.1)]">
                                     <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0">
-                                        <i class="ph-duotone ph-shopping-bag text-orange-400 text-2xl"></i>
+                                        <i class="ph-duotone ph-credit-card text-orange-400 text-2xl"></i>
                                     </div>
-                                    <div>
-                                        <p class="text-white font-bold text-sm font-space">ShopeePay</p>
-                                        <p class="text-slate-500 text-[11px] font-medium">Bayar via ShopeePay</p>
+                                    <div class="flex-1">
+                                        <p class="text-white font-bold text-sm font-space">Kartu Kredit / Debit</p>
+                                        <p class="text-slate-500 text-[11px] font-medium">Visa, Mastercard, JCB</p>
                                     </div>
-                                    <div class="ml-auto w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center">
+                                    <div class="radio-dot w-5 h-5 rounded-full border-2 border-white/20 flex items-center justify-center shrink-0">
                                         <div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
                                     </div>
                                 </div>
@@ -119,15 +119,27 @@
 
                         </div>
 
-                        <!-- Duitku badge -->
-                        <div class="mt-6 flex items-center gap-3 relative z-10">
+                        <!-- Info: Midtrans Snap handles all methods -->
+                        <div class="mt-6 p-4 bg-blue-500/5 border border-blue-500/20 rounded-2xl relative z-10">
+                            <p class="text-xs text-blue-300 font-medium flex items-center gap-2">
+                                <i class="ph-fill ph-info text-blue-400 text-lg"></i>
+                                Semua metode pembayaran tersedia di halaman Midtrans Snap. Klik <strong>"Bayar Sekarang"</strong> untuk memilih.
+                            </p>
+                        </div>
+
+                        <!-- Midtrans badge -->
+                        <div class="mt-6 flex items-center gap-3 relative z-10 flex-wrap">
                             <div class="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-slate-400 font-medium">
                                 <i class="ph-fill ph-shield-check text-emerald-400"></i>
-                                Transaksi diproses oleh <span class="text-white font-bold ml-1">Duitku</span>&nbsp;— 100% aman
+                                Transaksi diproses oleh <span class="text-white font-bold ml-1">Midtrans</span>&nbsp;— 100% aman
                             </div>
                             <div class="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-slate-400 font-medium">
                                 <i class="ph-fill ph-lock-key text-blue-400"></i>
                                 SSL Encrypted
+                            </div>
+                            <div class="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-xl text-xs text-slate-400 font-medium">
+                                <i class="ph-fill ph-seal-check text-purple-400"></i>
+                                PCI-DSS Certified
                             </div>
                         </div>
                     </div>
@@ -199,15 +211,15 @@
                         </div>
 
                         <div class="relative z-10 mt-auto">
-                            <button type="submit" id="submit-btn"
-                                class="w-full bg-white hover:bg-gray-200 text-black font-semibold text-lg py-4 px-6 rounded-xl shadow-[0_5px_15px_rgba(255,255,255,0.15)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 group/btn">
+                            <button type="button" id="pay-button"
+                                class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold text-lg py-4 px-6 rounded-xl shadow-[0_5px_25px_rgba(99,102,241,0.4)] transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-3 group/btn">
                                 <i class="ph-duotone ph-lock-key text-xl"></i>
                                 Bayar Sekarang
                                 <i class="ph-bold ph-arrow-right text-xl group-hover/btn:translate-x-1 transition-transform"></i>
                             </button>
                             <p class="text-center text-slate-600 text-[10px] font-medium mt-3 uppercase tracking-widest flex items-center justify-center gap-1.5">
                                 <i class="ph-fill ph-shield-check text-emerald-500 text-sm"></i>
-                                Anda akan diarahkan ke halaman pembayaran Duitku
+                                Pembayaran diproses melalui Midtrans Snap (Sandbox)
                             </p>
                         </div>
                     </div>
@@ -225,58 +237,113 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.2); }
 </style>
 
+<!-- Midtrans Snap.js -->
+<script src="{{ $snapJsUrl }}" data-client-key="{{ $clientKey }}"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    const options    = document.querySelectorAll('.payment-option');
-    const hiddenField = document.getElementById('selected-payment-method');
 
-    options.forEach(label => {
+    // ── Payment card selection ──────────────────────────────────────
+    const colorMap = {
+        purple:  { border: 'border-purple-500/60', dot: 'bg-purple-500', outer: 'border-purple-500' },
+        blue:    { border: 'border-blue-500/60',   dot: 'bg-blue-500',   outer: 'border-blue-500'   },
+        emerald: { border: 'border-emerald-500/60',dot: 'bg-emerald-500',outer: 'border-emerald-500'},
+        orange:  { border: 'border-orange-500/60', dot: 'bg-orange-500', outer: 'border-orange-500' },
+    };
+
+    document.querySelectorAll('.payment-option').forEach(label => {
         label.addEventListener('click', () => {
-            // Reset all cards
-            options.forEach(l => {
-                const card   = l.querySelector('.payment-card');
-                const dot    = l.querySelector('.w-2\\.5');
-                const outer  = l.querySelector('.w-5');
-                card.classList.remove('border-purple-500/50', 'border-blue-500/50',
-                    'border-violet-500/50', 'border-orange-500/50', 'selected-payment');
+            // Reset all
+            document.querySelectorAll('.payment-option').forEach(l => {
+                const card  = l.querySelector('.payment-card');
+                const outer = l.querySelector('.radio-dot');
+                const dot   = outer?.querySelector('div');
+
+                card.classList.remove(
+                    'border-purple-500/60','border-blue-500/60','border-emerald-500/60','border-orange-500/60',
+                    'is-selected'
+                );
                 card.classList.add('border-white/5');
-                dot.classList.remove('bg-purple-500', 'bg-blue-500', 'bg-violet-500', 'bg-orange-500');
-                dot.classList.add('bg-transparent');
-                outer.classList.remove('border-purple-500', 'border-blue-500',
-                    'border-violet-500', 'border-orange-500');
-                outer.classList.add('border-white/20');
+
+                if (outer) { outer.classList.remove('border-purple-500','border-blue-500','border-emerald-500','border-orange-500'); outer.classList.add('border-white/20'); }
+                if (dot)   { dot.classList.remove('bg-purple-500','bg-blue-500','bg-emerald-500','bg-orange-500'); dot.classList.add('bg-transparent'); }
             });
 
-            // Activate chosen
-            const method = label.dataset.method;
-            hiddenField.value = method;
+            // Activate selected
+            const color = label.dataset.color;
+            const c     = colorMap[color] ?? colorMap.purple;
             const card  = label.querySelector('.payment-card');
-            const dot   = label.querySelector('.w-2\\.5');
-            const outer = label.querySelector('.w-5');
+            const outer = label.querySelector('.radio-dot');
+            const dot   = outer?.querySelector('div');
 
-            const colors = {
-                BT: ['border-purple-500/50', 'bg-purple-500', 'border-purple-500'],
-                QR: ['border-blue-500/50',   'bg-blue-500',   'border-blue-500'],
-                OV: ['border-violet-500/50', 'bg-violet-500', 'border-violet-500'],
-                SP: ['border-orange-500/50', 'bg-orange-500', 'border-orange-500'],
-            };
-
-            const [borderClass, dotClass, outerBorder] = colors[method] ?? colors.BT;
             card.classList.remove('border-white/5');
-            card.classList.add(borderClass, 'selected-payment');
-            dot.classList.remove('bg-transparent');
-            dot.classList.add(dotClass);
-            outer.classList.remove('border-white/20');
-            outer.classList.add(outerBorder);
+            card.classList.add(c.border, 'is-selected');
+            if (outer) { outer.classList.remove('border-white/20'); outer.classList.add(c.outer); }
+            if (dot)   { dot.classList.remove('bg-transparent');    dot.classList.add(c.dot); }
         });
     });
 
-    // Loading state on submit
-    document.getElementById('checkout-form').addEventListener('submit', function () {
-        const btn = document.getElementById('submit-btn');
-        btn.disabled  = true;
-        btn.innerHTML = '<svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Memproses...';
+    // ── Midtrans Snap AJAX checkout ─────────────────────────────────
+    const payButton = document.getElementById('pay-button');
+    const form      = document.getElementById('checkout-form');
+
+    payButton.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        payButton.disabled = true;
+        payButton.innerHTML = '<svg class="animate-spin w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg> Memproses...';
+
+        fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'Content-Type':     'application/json',
+                'Accept':           'application/json',
+                'X-CSRF-TOKEN':     document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            body: JSON.stringify({
+                notes:          document.getElementById('notes').value,
+                payment_method: document.getElementById('selected-payment-method').value,
+            }),
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.snap_token) {
+                window.snap.pay(data.snap_token, {
+                    onSuccess: function(result) {
+                        window.location.href = '{{ route("checkout.midtrans.finish") }}?order_id=' + result.order_id;
+                    },
+                    onPending: function(result) {
+                        window.location.href = '{{ route("checkout.midtrans.pending") }}?order_id=' + result.order_id;
+                    },
+                    onError: function(result) {
+                        window.location.href = '{{ route("checkout.midtrans.error") }}?order_id=' + result.order_id;
+                    },
+                    onClose: function() {
+                        if (data.order_id) {
+                            window.location.href = '/checkout/success/' + data.order_id;
+                        } else {
+                            resetButton();
+                        }
+                    }
+                });
+            } else if (data.redirect_url) {
+                window.location.href = data.redirect_url;
+            } else {
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+                resetButton();
+            }
+        })
+        .catch(() => {
+            alert('Terjadi kesalahan koneksi. Silakan coba lagi.');
+            resetButton();
+        });
     });
+
+    function resetButton() {
+        payButton.disabled = false;
+        payButton.innerHTML = '<i class="ph-duotone ph-lock-key text-xl"></i> Bayar Sekarang <i class="ph-bold ph-arrow-right text-xl"></i>';
+    }
 });
 </script>
+
 @endsection
