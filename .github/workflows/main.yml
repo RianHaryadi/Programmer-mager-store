@@ -30,7 +30,7 @@ jobs:
         run: npm cache clean --force
 
       - name: 📦 Install NPM Dependencies
-        run: npm instal
+        run: npm install
 
       - name: 🔨 Build Assets (Vite)
         run: npm run build
@@ -79,20 +79,22 @@ jobs:
           php artisan route:cache
           php artisan view:cache
 
-      - name: 📂 Deploy via SFTP to cPanel
+      - name: 📂 Deploy via FTP to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ftp.rianlab.my.id
+          username: deploy@store.rianlab.my.id
           password: ${{ secrets.FTP_PASSWORD }}
-          port: 22
-          protocol: sftp
+          port: 21
+          protocol: ftps
+          security: loose
           local-dir: ./
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: /public/
           exclude: |
             **/.git*
             **/.git*/**
             **/node_modules/**
+            **/storage/**
             .env.example
             .editorconfig
             phpunit.xml
