@@ -11,49 +11,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ============================================================
-      # 1. Checkout kode terbaru
-      # ============================================================
       - name: 🚚 Checkout Repository
         uses: actions/checkout@v4
 
-      # ============================================================
-      # 2. Setup PHP
-      # ============================================================
       - name: 🐘 Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           extensions: mbstring, bcmath, pdo, pdo_mysql, xml, curl, zip, gd
           coverage: none
 
-      # ============================================================
-      # 3. Setup Node.js untuk build Vite/assets
-      # ============================================================
       - name: 🟢 Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
 
-      # ============================================================
-      # 4. Install NPM dependencies & build assets
-      # ============================================================
+      - name: 🧹 Clear npm cache
+        run: npm cache clean --force
+
       - name: 📦 Install NPM Dependencies
-        run: npm ci
+        run: npm instal
 
       - name: 🔨 Build Assets (Vite)
         run: npm run build
 
-      # ============================================================
-      # 5. Install Composer dependencies (tanpa dev)
-      # ============================================================
       - name: 📦 Install Composer Dependencies
         run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
 
-      # ============================================================
-      # 6. Buat file .env untuk production
-      # ============================================================
       - name: ⚙️ Create .env Production File
         run: |
           cat > .env << EOF
@@ -84,41 +68,35 @@ jobs:
 
           MIDTRANS_SERVER_KEY=${{ secrets.MIDTRANS_SERVER_KEY }}
           MIDTRANS_CLIENT_KEY=${{ secrets.MIDTRANS_CLIENT_KEY }}
-          MIDTRANS_IS_PRODUCTION=true
+          MIDTRANS_IS_PRODUCTION=false
 
           VITE_APP_NAME="${{ secrets.APP_NAME }}"
           EOF
 
-      # ============================================================
-      # 7. Cache config & routes untuk performa
-      # ============================================================
       - name: ⚡ Optimize Laravel
         run: |
           php artisan config:cache
           php artisan route:cache
           php artisan view:cache
 
-      # ============================================================
-      # 8. Upload semua file ke cPanel via FTP
-      # ============================================================
-      - name: 📂 Deploy via FTP to cPanel
-  uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-  with:
-    server: ${{ secrets.FTP_SERVER }}
-    username: ${{ secrets.FTP_USERNAME }}
-    password: ${{ secrets.FTP_PASSWORD }}
-    port: 22
-    protocol: sftp
-    local-dir: ./
-    server-dir: ${{ secrets.FTP_SERVER_DIR }}
-    exclude: |
-      **/.git*
-      **/.git*/**
-      **/node_modules/**
-      .env.example
-      .editorconfig
-      phpunit.xml
-      README.md
-      *.bak
-      **/tests/**
-      **/.github/**
+      - name: 📂 Deploy via SFTP to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 22
+          protocol: sftp
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .env.example
+            .editorconfig
+            phpunit.xml
+            README.md
+            *.bak
+            **/tests/**
+            **/.github/**
