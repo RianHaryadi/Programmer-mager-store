@@ -102,23 +102,23 @@ jobs:
       # 8. Upload semua file ke cPanel via FTP
       # ============================================================
       - name: 📂 Deploy via FTP to cPanel
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: 21
-          protocol: ftp
-          local-dir: ./
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/node_modules/**
-            .env.example
-            .editorconfig
-            phpunit.xml
-            README.md
-            *.bak
-            **/tests/**
-            **/.github/**
+  uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+  with:
+    server: ${{ secrets.FTP_SERVER }}
+    username: ${{ secrets.FTP_USERNAME }}
+    password: ${{ secrets.FTP_PASSWORD }}
+    port: 22
+    protocol: sftp
+    local-dir: ./
+    server-dir: ${{ secrets.FTP_SERVER_DIR }}
+    exclude: |
+      **/.git*
+      **/.git*/**
+      **/node_modules/**
+      .env.example
+      .editorconfig
+      phpunit.xml
+      README.md
+      *.bak
+      **/tests/**
+      **/.github/**
