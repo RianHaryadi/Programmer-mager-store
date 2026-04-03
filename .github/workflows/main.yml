@@ -1,16 +1,124 @@
-on: push
-name: 🚀 Deploy website on push
+name: 🚀 Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+
 jobs:
-  web-deploy:
-    name: 🎉 Deploy
+  build-and-deploy:
+    name: 🎉 Build & Deploy
     runs-on: ubuntu-latest
+
     steps:
-    - name: 🚚 Get latest code
-      uses: actions/checkout@v4
-    
-    - name: 📂 Sync files
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.6
-      with:
-        server: ftp.samkirkland.com
-        username: myFtpUserName
-        password: ${{ secrets.ftp_password }}
+      # ============================================================
+      # 1. Checkout kode terbaru
+      # ============================================================
+      - name: 🚚 Checkout Repository
+        uses: actions/checkout@v4
+
+      # ============================================================
+      # 2. Setup PHP
+      # ============================================================
+      - name: 🐘 Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, bcmath, pdo, pdo_mysql, xml, curl, zip, gd
+          coverage: none
+
+      # ============================================================
+      # 3. Setup Node.js untuk build Vite/assets
+      # ============================================================
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # ============================================================
+      # 4. Install NPM dependencies & build assets
+      # ============================================================
+      - name: 📦 Install NPM Dependencies
+        run: npm ci
+
+      - name: 🔨 Build Assets (Vite)
+        run: npm run build
+
+      # ============================================================
+      # 5. Install Composer dependencies (tanpa dev)
+      # ============================================================
+      - name: 📦 Install Composer Dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      # ============================================================
+      # 6. Buat file .env untuk production
+      # ============================================================
+      - name: ⚙️ Create .env Production File
+        run: |
+          cat > .env << EOF
+          APP_NAME="${{ secrets.APP_NAME }}"
+          APP_ENV=production
+          APP_KEY=${{ secrets.APP_KEY }}
+          APP_DEBUG=false
+          APP_URL=${{ secrets.APP_URL }}
+
+          DB_CONNECTION=mysql
+          DB_HOST=${{ secrets.DB_HOST }}
+          DB_PORT=3306
+          DB_DATABASE=${{ secrets.DB_DATABASE }}
+          DB_USERNAME=${{ secrets.DB_USERNAME }}
+          DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+
+          SESSION_DRIVER=file
+          CACHE_STORE=file
+          QUEUE_CONNECTION=sync
+
+          MAIL_MAILER=${{ secrets.MAIL_MAILER }}
+          MAIL_HOST=${{ secrets.MAIL_HOST }}
+          MAIL_PORT=${{ secrets.MAIL_PORT }}
+          MAIL_USERNAME=${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}
+          MAIL_FROM_ADDRESS=${{ secrets.MAIL_FROM_ADDRESS }}
+          MAIL_FROM_NAME="${{ secrets.APP_NAME }}"
+
+          MIDTRANS_SERVER_KEY=${{ secrets.MIDTRANS_SERVER_KEY }}
+          MIDTRANS_CLIENT_KEY=${{ secrets.MIDTRANS_CLIENT_KEY }}
+          MIDTRANS_IS_PRODUCTION=true
+
+          VITE_APP_NAME="${{ secrets.APP_NAME }}"
+          EOF
+
+      # ============================================================
+      # 7. Cache config & routes untuk performa
+      # ============================================================
+      - name: ⚡ Optimize Laravel
+        run: |
+          php artisan config:cache
+          php artisan route:cache
+          php artisan view:cache
+
+      # ============================================================
+      # 8. Upload semua file ke cPanel via FTP
+      # ============================================================
+      - name: 📂 Deploy via FTP to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .env.example
+            .editorconfig
+            phpunit.xml
+            README.md
+            *.bak
+            **/tests/**
+            **/.github/**
