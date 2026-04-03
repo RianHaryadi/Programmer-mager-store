@@ -82,13 +82,14 @@ jobs:
       - name: 📂 Deploy via SFTP to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
+          server: ftp.rianlab.my.id
+          username: deploy@store.rianlab.my.id
           password: ${{ secrets.FTP_PASSWORD }}
-          port: 22
+          port: 21
           protocol: ftps
+          security: loose
           local-dir: ./
-          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          server-dir: /public/
           exclude: |
             **/.git*
             **/.git*/**
