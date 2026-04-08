@@ -66,9 +66,10 @@ jobs:
           MAIL_FROM_ADDRESS=${{ secrets.MAIL_FROM_ADDRESS }}
           MAIL_FROM_NAME="${{ secrets.APP_NAME }}"
 
+          MIDTRANS_MERCHANT_ID=${{ secrets.MIDTRANS_MERCHANT_ID }}
           MIDTRANS_SERVER_KEY=${{ secrets.MIDTRANS_SERVER_KEY }}
           MIDTRANS_CLIENT_KEY=${{ secrets.MIDTRANS_CLIENT_KEY }}
-          MIDTRANS_IS_PRODUCTION=false
+          MIDTRANS_IS_PRODUCTION=${{ secrets.MIDTRANS_IS_PRODUCTION }}
 
           VITE_APP_NAME="${{ secrets.APP_NAME }}"
           EOF
@@ -78,6 +79,9 @@ jobs:
           php artisan config:cache
           php artisan route:cache
           php artisan view:cache
+
+      - name: 🗄️ Run Database Migrations
+        run: php artisan migrate --force
 
       - name: 📂 Deploy via FTP to cPanel
         uses: SamKirkland/FTP-Deploy-Action@v4.3.6
