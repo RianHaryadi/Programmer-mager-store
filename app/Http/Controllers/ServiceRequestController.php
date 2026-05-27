@@ -50,6 +50,6 @@ class ServiceRequestController extends Controller
 
         ServiceRequest::create($validated);
 
-        return redirect()->route('services.my-requests')->with('success', 'Permintaan jasa berhasil dikirim. Tim kami akan segera meninjau dan menghubungi Anda divalidasi.');
+        return redirect()->route('services.my-requests')->with('success', 'Permintaan jasa berhasil dikirim. Tim kami akan segera meninjau dan menghubungi Anda.');
     }
 }

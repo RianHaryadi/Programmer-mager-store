@@ -6,7 +6,9 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Programmer Mager') }} - Web Ilmiah & Jasa</title>
     
-    <!-- Alpine JS -->
+    <!-- Alpine JS Plugins (must load BEFORE alpine core) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <!-- Alpine JS Core -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     
     <!-- Tailwind CSS 4 CDN -->
@@ -99,7 +101,7 @@
                     <!-- Logo -->
                     <div class="shrink-0 flex items-center">
                         <a href="{{ route('home') }}" class="flex items-center gap-3 group">
-                            <img src="{{ asset('images/logo.png') }}" alt="Programmer Mager Logo" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300">
+                            <img src="{{ asset('images/Logo.png') }}" alt="Programmer Mager Logo" class="w-10 h-10 object-contain group-hover:scale-110 transition-transform duration-300">
                             <span class="font-space font-bold text-xl text-white tracking-tight">mager<span class="text-slate-500">.dev</span></span>
                         </a>
                     </div>
@@ -265,7 +267,7 @@
                 <!-- Branding -->
                 <div class="col-span-1 md:col-span-5 space-y-6">
                     <a href="/" class="flex items-center gap-3 w-fit group">
-                        <img src="{{ asset('images/logo.png') }}" alt="Programmer Mager Logo" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300">
+                        <img src="{{ asset('images/Logo.png') }}" alt="Programmer Mager Logo" class="w-12 h-12 object-contain group-hover:scale-110 transition-transform duration-300">
                         <span class="font-space font-bold text-2xl text-white tracking-tight">mager<span class="text-slate-500">.dev</span></span>
                     </a>
                     <p class="text-slate-400 text-[13px] font-medium leading-relaxed max-w-sm">

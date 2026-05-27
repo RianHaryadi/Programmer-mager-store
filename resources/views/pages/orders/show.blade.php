@@ -267,7 +267,7 @@
                         </div>
                         <div class="text-left w-full h-full align-middle">
                             <h3 class="text-xl font-bold font-space text-white mb-0.5">Leave Feedback</h3>
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 line-clamp-1 truncate block w-[90%]" x-text="selectedProductName..."></p>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 line-clamp-1 truncate block w-[90%]" x-text="selectedProductName"></p>
                         </div>
                     </div>
 

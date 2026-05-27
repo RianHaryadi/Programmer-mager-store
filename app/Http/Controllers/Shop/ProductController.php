@@ -18,11 +18,11 @@ class ProductController extends Controller
         }
 
         if ($request->filled('min_price')) {
-            $query->where('price', '>=', $request->min_price);
+            $query->whereRaw('COALESCE(sale_price, price) >= ?', [$request->min_price]);
         }
 
         if ($request->filled('max_price')) {
-            $query->where('price', '<=', $request->max_price);
+            $query->whereRaw('COALESCE(sale_price, price) <= ?', [$request->max_price]);
         }
 
         if ($request->filled('rating')) {
@@ -35,8 +35,8 @@ class ProductController extends Controller
 
         $sort = $request->get('sort', 'latest');
         match ($sort) {
-                'price_asc' => $query->orderBy('price'),
-                'price_desc' => $query->orderByDesc('price'),
+                'price_asc' => $query->orderByRaw('COALESCE(sale_price, price) ASC'),
+                'price_desc' => $query->orderByRaw('COALESCE(sale_price, price) DESC'),
                 'rating' => $query->orderByDesc('average_rating'),
                 'popular' => $query->orderByDesc('total_sales'),
                 default => $query->orderByDesc('created_at'),

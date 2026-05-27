@@ -8,6 +8,7 @@ use App\Models\Cart;
 use App\Models\Order;
 use App\Services\MidtransService;
 use App\Services\OrderService;
+use App\Services\DownloadService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 
@@ -16,6 +17,7 @@ class CheckoutController extends Controller
     public function __construct(
         private OrderService    $orderService,
         private MidtransService $midtransService,
+        private DownloadService $downloadService,
     ) {}
 
     public function index()
@@ -83,7 +85,7 @@ class CheckoutController extends Controller
 
     public function success(Order $order)
     {
-        if ($order->user_id !== auth()->id()) {
+        if ($order->user_id !== auth()->id() && !auth()->user()->isAdmin()) {
             abort(403);
         }
 
@@ -138,11 +140,8 @@ class CheckoutController extends Controller
         if ($this->midtransService->isPaid($notification)) {
             // Payment successful
             if (in_array($order->status, ['pending'])) {
-                $order->payment()->update([
-                    'status'  => 'confirmed',
-                    'paid_at' => now(),
-                ]);
-                $order->update(['status' => 'paid', 'confirmed_at' => now()]);
+                $this->orderService->confirmPayment($order);
+                $this->downloadService->generateTokensForOrder($order);
                 Log::info('Midtrans: order marked as paid', ['order' => $orderId]);
             }
         } elseif (in_array($transactionStatus, ['cancel', 'deny', 'expire'])) {
@@ -257,11 +256,8 @@ class CheckoutController extends Controller
             if ($this->midtransService->isPaid($status)) {
                 // Payment confirmed
                 if (in_array($order->status, ['pending'])) {
-                    $order->payment()->update([
-                        'status'  => 'confirmed',
-                        'paid_at' => now(),
-                    ]);
-                    $order->update(['status' => 'paid', 'confirmed_at' => now()]);
+                    $this->orderService->confirmPayment($order);
+                    $this->downloadService->generateTokensForOrder($order);
                     Log::info('Midtrans: order paid via status sync', ['order' => $order->order_number]);
                 }
             } elseif (in_array($transactionStatus, ['cancel', 'deny', 'expire'])) {

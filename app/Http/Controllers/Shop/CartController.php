@@ -53,7 +53,9 @@ class CartController extends Controller
 
     public function update(Request $request, CartItem $cartItem)
     {
-        $this->authorize('update', $cartItem->cart);
+        if ($cartItem->cart->user_id !== auth()->id()) {
+            abort(403);
+        }
         $request->validate(['quantity' => 'required|integer|min:1|max:1']);
         // Digital products: quantity is always 1
         return back()->with('info', 'Produk digital quantity selalu 1.');

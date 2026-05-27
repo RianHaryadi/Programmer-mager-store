@@ -62,7 +62,7 @@ class OrderService
         $order->update(['status' => 'paid']);
     }
 
-    public function confirmPayment(Order $order, int $adminId): void
+    public function confirmPayment(Order $order, ?int $adminId = null): void
     {
         DB::transaction(function () use ($order, $adminId) {
             $order->payment()->update([
